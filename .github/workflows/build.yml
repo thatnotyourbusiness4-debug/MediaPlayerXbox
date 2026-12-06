@@ -31,7 +31,7 @@ jobs:
           /p:AppxBundle=Never /p:UapAppxPackageBuildMode=SideloadOnly
           /p:GenerateAppxPackageOnBuild=true /p:AppxPackageSigningEnabled=true
           /p:PackageCertificatePassword=password /p:PackageCertificateThumbprint=""
-          /p:AppxPackageDir="${{ github.workspace }}\out\"
+          /p:AppxPackageDir="${{ github.workspace }}\out\" /clp:ErrorsOnly
 
       - name: Upload Package
         uses: actions/upload-artifact@v4
