@@ -1,0 +1,27 @@
+name: Build Xbox UWP
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+
+    - name: Restore packages
+      run: msbuild /t:Restore /p:Configuration=Release /p:Platform=x64
+
+    - name: Build UWP AppPackage
+      run: msbuild /p:Configuration=Release /p:Platform=x64 /p:AppxBundle=Always /p:AppxBundlePlatforms="x64" /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxPackageSigningEnabled=false
+
+    - name: Upload Package
+      uses: actions/upload-artifact@v4
+      with:
+        name: XboxPackage
+        path: '**/AppPackages/**/*'
